@@ -12,12 +12,12 @@ tasks:
 
   build:
     cmds:
-      - go generate ./cmd/gomcp
-      - go build -trimpath -ldflags '-H windowsgui -s -w' -o dist/gomcp.exe ./cmd/gomcp
+      - go generate ./cmd/mcplink
+      - go build -trimpath -ldflags '-H windowsgui -s -w' -o dist/mcplink.exe ./cmd/mcplink
 
   package:
     requires:
       vars: [VERSION]
     cmds:
       - task: build
-      - tar.exe -a -cf "dist/gomcp-{{.VERSION}}-windows-amd64.zip" LICENSE -C dist gomcp.exe
+      - tar.exe -a -cf "dist/mcplink-{{.VERSION}}-windows-amd64.zip" LICENSE -C dist mcplink.exe

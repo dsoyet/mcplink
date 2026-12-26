@@ -1,4 +1,4 @@
-module gomcp
+module mcplink
 
 go 1.27.5
 

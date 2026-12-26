@@ -1,10 +1,10 @@
-/gomcp.exe
+/mcplink.exe
 /dist/
 /.task/
-/cmd/gomcp/*.syso
-/cmd/gomcp/assets/connected.ico
+/cmd/mcplink/*.syso
+/cmd/mcplink/assets/connected.ico
 
 *.yaml
 *.yml
 !/Taskfile.yml
-.gomcp-*
+.mcplink-*

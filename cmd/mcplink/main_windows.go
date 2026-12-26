@@ -1,5 +1,5 @@
-//go:generate go run ../../tools/genicon assets/gomcp.ico assets/connected.ico
-//go:generate go tool rsrc -arch amd64 -manifest assets/gomcp.manifest -ico assets/gomcp.ico,assets/connected.ico -o gomcp_windows_amd64.syso
+//go:generate go run ../../tools/genicon assets/mcplink.ico assets/connected.ico
+//go:generate go tool rsrc -arch amd64 -manifest assets/mcplink.manifest -ico assets/mcplink.ico,assets/connected.ico -o mcplink_windows_amd64.syso
 
 package main
 
@@ -36,7 +36,7 @@ type manager struct {
 }
 
 func alert(owner walk.Form, msg string) {
-	walk.MsgBox(owner, "gomcp", msg, walk.MsgBoxIconWarning)
+	walk.MsgBox(owner, "MCPLink", msg, walk.MsgBoxIconWarning)
 }
 
 func (m *manager) path() string { return filepath.Join(m.dir, m.selected) }
@@ -349,7 +349,7 @@ func main() {
 	defer releaseInstance(instance)
 
 	root, err := os.UserCacheDir()
-	m := &manager{dir: filepath.Join(root, "gomcp", "profiles")}
+	m := &manager{dir: filepath.Join(root, "mcplink", "profiles")}
 	if err != nil || os.MkdirAll(m.dir, 0700) != nil {
 		alert(nil, "Cannot create profiles folder.")
 		return
@@ -389,7 +389,7 @@ func main() {
 		}},
 	}}
 	// Keep the window hidden until Walk resumes layout and Show sets the DPI-scaled size.
-	err = (d.MainWindow{AssignTo: &m.window, Title: "gomcp", Icon: icon, Visible: false, Size: d.Size{Width: 810, Height: 400}, MinSize: d.Size{Width: 710, Height: 390},
+	err = (d.MainWindow{AssignTo: &m.window, Title: "MCPLink", Icon: icon, Visible: false, Size: d.Size{Width: 810, Height: 400}, MinSize: d.Size{Width: 710, Height: 390},
 		Layout: d.VBox{}, Children: []d.Widget{
 			d.TabWidget{Pages: []d.TabPage{profiles, {Title: "Log", Layout: d.VBox{}, Children: []d.Widget{d.TextEdit{AssignTo: &m.log, ReadOnly: true, VScroll: true}}}}},
 		},

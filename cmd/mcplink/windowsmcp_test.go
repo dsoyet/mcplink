@@ -11,14 +11,14 @@ import (
 )
 
 func windowsMCPCommand() string {
-	if cmd := os.Getenv("GOMCP_WINDOWS_MCP_COMMAND"); cmd != "" {
+	if cmd := os.Getenv("MCPLINK_WINDOWS_MCP_COMMAND"); cmd != "" {
 		return cmd
 	}
 	return "uvx windows-mcp serve"
 }
 
 func TestWindowsMCP(t *testing.T) {
-	if os.Getenv("GOMCP_WINDOWS_MCP") != "1" {
+	if os.Getenv("MCPLINK_WINDOWS_MCP") != "1" {
 		t.Skip("requires uvx and Windows-MCP")
 	}
 	p := sample()
@@ -68,7 +68,7 @@ func TestWindowsMCP(t *testing.T) {
 			t.Fatal("no MCP response")
 		}
 	}
-	if path := os.Getenv("GOMCP_EXPECT_INSTRUCTIONS"); path != "" {
+	if path := os.Getenv("MCPLINK_EXPECT_INSTRUCTIONS"); path != "" {
 		data, err := os.ReadFile(path)
 		if err != nil {
 			t.Fatal(err)

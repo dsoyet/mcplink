@@ -9,7 +9,7 @@ import (
 )
 
 func TestLive(t *testing.T) {
-	if os.Getenv("GOMCP_LIVE") != "1" {
+	if os.Getenv("MCPLINK_LIVE") != "1" {
 		t.Skip()
 	}
 	p, err := readProfile("../../CS64.yaml")

@@ -13,10 +13,10 @@ import (
 )
 
 const startupRunKey = `Software\Microsoft\Windows\CurrentVersion\Run`
-const startupValueName = "gomcp"
+const startupValueName = "mcplink"
 
 func acquireInstance() (windows.Handle, bool, error) {
-	name, _ := windows.UTF16PtrFromString(`Local\gomcp.desktop.manager`)
+	name, _ := windows.UTF16PtrFromString(`Local\mcplink.desktop.manager`)
 	handle, err := windows.CreateMutex(nil, false, name)
 	if errors.Is(err, windows.ERROR_ALREADY_EXISTS) {
 		windows.CloseHandle(handle)
@@ -32,7 +32,7 @@ func releaseInstance(handle windows.Handle) {
 func showExistingWindow() {
 	// Match Walk's main window class and the application's title.
 	class, _ := windows.UTF16PtrFromString(`\o/ Walk_MainWindow_Class \o/`)
-	title, _ := windows.UTF16PtrFromString("gomcp")
+	title, _ := windows.UTF16PtrFromString("MCPLink")
 	for i := 0; i < 40; i++ {
 		if hwnd := win.FindWindow(class, title); hwnd != 0 {
 			win.ShowWindow(hwnd, win.SW_RESTORE)
@@ -48,7 +48,7 @@ func stableStartupExecutable(exe string) string {
 	// current junction when it resolves to the same installed file.
 	dir := filepath.Dir(exe)
 	app := filepath.Dir(dir)
-	if !strings.EqualFold(filepath.Base(app), "gomcp") ||
+	if !strings.EqualFold(filepath.Base(app), "mcplink") ||
 		!strings.EqualFold(filepath.Base(filepath.Dir(app)), "apps") {
 		return exe
 	}
@@ -74,7 +74,7 @@ func registerLoginStartup() error {
 		return err
 	}
 	// Do not register temporary Go builds or test executables.
-	if !strings.EqualFold(filepath.Base(exe), "gomcp.exe") {
+	if !strings.EqualFold(filepath.Base(exe), "mcplink.exe") {
 		return nil
 	}
 	if rel, err := filepath.Rel(os.TempDir(), exe); err == nil &&

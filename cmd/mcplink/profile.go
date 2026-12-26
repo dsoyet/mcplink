@@ -89,7 +89,7 @@ func save(path string, p profile, replace bool) error {
 }
 
 func writeFile(path string, data []byte, replace bool) error {
-	f, err := os.CreateTemp(filepath.Dir(path), ".gomcp-*")
+	f, err := os.CreateTemp(filepath.Dir(path), ".mcplink-*")
 	if err != nil {
 		return err
 	}

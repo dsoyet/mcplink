@@ -129,7 +129,7 @@ func TestCommandPolicy(t *testing.T) {
 			t.Fatal("accepted invalid commands")
 		}
 	}
-	p.MCP.Commands = []command{{"main", "gomcp-nonexistent-test-command.exe"}}
+	p.MCP.Commands = []command{{"main", "mcplink-nonexistent-test-command.exe"}}
 	if result := runTunnel(t.Context(), p, func(string) {}); !strings.HasPrefix(result, "Error") {
 		t.Fatal("missing startup error")
 	}

@@ -19,7 +19,7 @@ const (
 )
 
 func echoServer() *mcp.Server {
-	s := mcp.NewServer(&mcp.Implementation{Name: "gomcp", Version: "1.0.0"}, nil)
+	s := mcp.NewServer(&mcp.Implementation{Name: "mcplink", Version: "1.0.0"}, nil)
 	type input struct {
 		Text string `json:"text"`
 	}

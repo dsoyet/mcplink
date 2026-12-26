@@ -1,4 +1,11 @@
-# gomcp
+# MCPLink
+
+## 项目标识
+
+- 项目名称、Go Module 和 Scoop 包名均为 `mcplink`，GitHub 仓库为 `dsoyet/mcplink`。
+- 应用程序显示名称为 `MCPLink`，可执行文件为 `mcplink.exe`。
+- 登录启动注册表值名为 `mcplink`，单实例互斥量为 `Local\mcplink.desktop.manager`。
+- 配置目录为 `%LOCALAPPDATA%\mcplink`，不自动迁移旧项目的配置及凭据。
 
 ## 目标
 
@@ -20,7 +27,7 @@
 - 不使用 Electron、WebView 或 Web 前端。
 - 不引入非必要的 GUI 和主题框架。
 - 尽可能不依赖 CGO。
-- gomcp 本身编译为单个 Windows EXE。
+- MCPLink 本身编译为单个 Windows EXE。
 
 ## 界面设计
 
@@ -32,7 +39,7 @@
 - 支持高 DPI 缩放及窗口大小调整。
 - 避免控件重叠、文字截断以及不合理的留白。
 - 使用统一的系统图标或 Fluent UI System Icons。
-- 为 gomcp 提供独立、简洁的应用程序图标。
+- 为 MCPLink 提供独立、简洁的应用程序图标。
 - 所有必要的图标和资源嵌入 EXE。
 
 ## 应用程序图标
@@ -41,7 +48,7 @@
   而非仅设置窗口图标。
 - 图标资源包含 16、32、48、256 像素等常用尺寸。
 - 窗口标题栏、资源管理器、任务栏及任务管理器
-  均应正确显示 gomcp 应用程序图标。
+  均应正确显示 MCPLink 应用程序图标。
 - 图标资源生成应集成到可重复的构建流程中。
 - 保持应用程序图标与系统托盘图标的视觉一致性。
 
@@ -96,12 +103,12 @@
   不创建 Windows Service 或计划任务。
 - 登录自启动以 `--startup` 参数启动，仅显示系统托盘图标，
   不弹出主窗口，遵循与普通启动相同的 Profile 自动连接设置。
-- 普通启动显示主窗口；同一 Windows 会话仅允许运行一个 gomcp 实例。
+- 普通启动显示主窗口；同一 Windows 会话仅允许运行一个 MCPLink 实例。
   已运行时再次普通启动恢复现有窗口。
 - 用户可通过 Windows Startup Apps 禁用自启动，不提供额外设置界面，
   不重置 Windows 已保存的禁用状态。
 - Scoop 安装时优先使用稳定的 current 路径，避免版本升级导致启动项失效。
-- Scoop 卸载时清除指向该安装目录的 gomcp 登录启动项。
+- Scoop 卸载时清除指向该安装目录的 MCPLink 登录启动项。
 - 注册失败仅在 Log 中报告，不阻止程序使用。
 
 ## Profile 自动连接
@@ -110,7 +117,7 @@
   默认关闭，同一时间最多指定一个有效 Profile，勾选另一个时替换原选择。
 - 勾选即授权以后启动时自动启用该 Profile，包括执行其中的 MCP Command。
   勾选或取消不影响当前连接，手动 Disable 不取消后续自动连接。
-- 设置单独保存在 `%LOCALAPPDATA%\gomcp\auto-connect.json`，
+- 设置单独保存在 `%LOCALAPPDATA%\mcplink\auto-connect.json`，
   记录文件名和配置内容摘要，不保存明文凭据，不随 Profile 导入或导出。
 - 新实例启动时选中并仅自动启用已授权的 Profile，复用手动 Enable 的
   Tunnel 和 MCP Server 流程。恢复窗口、切换 Profile 不触发自动连接。
@@ -121,7 +128,7 @@
 ## Profile 管理
 
 - 每个 Profile 使用独立的 YAML 文件保存。
-- 配置存放在 `%LOCALAPPDATA%\gomcp\profiles`。
+- 配置存放在 `%LOCALAPPDATA%\mcplink\profiles`。
 - Profile 文件名去除扩展名后作为配置名称。
 - 支持明文保存 Runtime API Key。
 - 配置字段与 OpenAI Tunnel 官方格式保持一致：
@@ -179,7 +186,7 @@
 - 外部进程启动或通信失败时显示错误状态。
 - 隐藏主窗口不影响外部 MCP Server 运行。
 - 停用 Profile 或彻底退出程序时关闭外部 MCP Server，
-  不遗留由 gomcp 启动的子进程。
+  不遗留由 MCPLink 启动的子进程。
 
 ## 非目标
 
@@ -207,7 +214,7 @@
 - 单击托盘图标可以恢复主窗口。
 - 托盘图标及菜单正确反映连接状态。
 - 通过托盘 Exit 可以彻底退出程序并清理子进程。
-- 用户登录后 gomcp 自动在系统托盘运行，不弹出窗口。
+- 用户登录后 MCPLink 自动在系统托盘运行，不弹出窗口。
 - 普通启动与登录启动均只自动连接已勾选且内容未变的 Profile，
   未授权时不自动连接或运行 MCP Command。
 - 自动连接选择互斥且重启后保留，取消、删除及同名导入后不再自动连接。
@@ -227,8 +234,8 @@
 - Windows-MCP 能够通过配置加载自定义操作规范。
 - 自定义规范与原有 MCP Instructions 均通过 Tunnel 正确传递。
 - 未配置操作规范时，原有工具及行为保持不变。
-- 可以通过 Scoop dev bucket 安装、升级及卸载 gomcp。
-- Scoop 安装后可以通过 gomcp 命令直接启动程序。
+- 可以通过 Scoop dev bucket 安装、升级及卸载 mcplink。
+- Scoop 安装后可以通过 mcplink 命令直接启动程序。
 - Scoop 升级后，原有 Profile 保持不变。
 
 ## 测试
@@ -261,22 +268,22 @@
 - 操作规范通过标准 MCP Instructions 提供给客户端。
 - 操作规范在 MCP Server 启动时加载，不实现热更新。
 - 不同 Windows 主机可以维护独立的操作规范。
-- gomcp 通过现有 MCP Command 指定 Windows-MCP
+- MCPLink 通过现有 MCP Command 指定 Windows-MCP
   的版本及配置文件，不增加专用 Profile 字段。
-- gomcp 不解析、不执行、不修改操作规范。
+- MCPLink 不解析、不执行、不修改操作规范。
 - 实际主机配置及操作规范存放在 AppData，
-  不随 gomcp 发布。
+  不随 MCPLink 发布。
 
 ## 构建与发布
 
 - 使用 Taskfile 管理构建及打包任务。
 - 构建产物统一存放于 dist/。
 - 使用 Git Tag 和 GitHub Release 管理发布版本。
-- 发布 Windows AMD64 ZIP 软件包，包含 gomcp.exe 和 LICENSE。
-- 通过 dsoyet/dev 仓库中的 bucket/gomcp.json 提供 Scoop 分发。
+- 发布 Windows AMD64 ZIP 软件包，包含 mcplink.exe 和 LICENSE。
+- 通过 dsoyet/dev 仓库中的 bucket/mcplink.json 提供 Scoop 分发。
 - Scoop Manifest 引用对应版本的 Release 文件及 SHA256 校验值。
 - 支持 Scoop 安装、升级、卸载及开始菜单快捷方式。
-- Scoop Manifest 同时提供命令行入口和开始菜单快捷方式，支持通过 gomcp 命令直接启动程序。
+- Scoop Manifest 同时提供命令行入口和开始菜单快捷方式，支持通过 mcplink 命令直接启动程序。
 - 安装及升级不修改用户现有 Profile。
 - 不打包实际 Profile、凭据及主机操作规范。
 - 不捆绑 Windows-MCP、Python、uv 或其他外部运行环境。

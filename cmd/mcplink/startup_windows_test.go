@@ -7,16 +7,16 @@ import (
 )
 
 func TestStartupCommandQuotesExecutable(t *testing.T) {
-	exe := filepath.Join(t.TempDir(), "folder with spaces", "gomcp.exe")
+	exe := filepath.Join(t.TempDir(), "folder with spaces", "mcplink.exe")
 	if got, want := startupCommand(exe), `"`+exe+`" --startup`; got != want {
 		t.Fatalf("startup command = %q, want %q", got, want)
 	}
 }
 
 func TestStartupCommandPrefersScoopCurrent(t *testing.T) {
-	app := filepath.Join(t.TempDir(), "apps", "gomcp")
-	exe := filepath.Join(app, "0.1.0", "gomcp.exe")
-	current := filepath.Join(app, "current", "gomcp.exe")
+	app := filepath.Join(t.TempDir(), "apps", "mcplink")
+	exe := filepath.Join(app, "0.1.0", "mcplink.exe")
+	current := filepath.Join(app, "current", "mcplink.exe")
 	for _, dir := range []string{filepath.Dir(exe), filepath.Dir(current)} {
 		if err := os.MkdirAll(dir, 0700); err != nil {
 			t.Fatal(err)
