@@ -5,7 +5,8 @@
 - 项目名称、Go Module 和 Scoop 包名均为 `mcplink`，GitHub 仓库为 `dsoyet/mcplink`。
 - 应用程序显示名称为 `MCPLink`，可执行文件为 `mcplink.exe`。
 - 登录启动注册表值名为 `mcplink`，单实例互斥量为 `Local\mcplink.desktop.manager`。
-- 配置目录为 `%LOCALAPPDATA%\mcplink`，不自动迁移旧项目的配置及凭据。
+- 通过可执行文件路径定位 `mcplink.exe` 所在目录下的 `config/`，不依赖当前工作目录。
+- 不使用 AppData 存储 MCPLink 配置，不自动迁移旧配置及凭据，不为配置定位添加 Scoop 专用逻辑。
 
 ## 目标
 
@@ -117,7 +118,7 @@
   默认关闭，同一时间最多指定一个有效 Profile，勾选另一个时替换原选择。
 - 勾选即授权以后启动时自动启用该 Profile，包括执行其中的 MCP Command。
   勾选或取消不影响当前连接，手动 Disable 不取消后续自动连接。
-- 设置单独保存在 `%LOCALAPPDATA%\mcplink\auto-connect.json`，
+- 设置单独保存在 `config/auto-connect.json`，
   记录文件名和配置内容摘要，不保存明文凭据，不随 Profile 导入或导出。
 - 新实例启动时选中并仅自动启用已授权的 Profile，复用手动 Enable 的
   Tunnel 和 MCP Server 流程。恢复窗口、切换 Profile 不触发自动连接。
@@ -128,7 +129,7 @@
 ## Profile 管理
 
 - 每个 Profile 使用独立的 YAML 文件保存。
-- 配置存放在 `%LOCALAPPDATA%\mcplink\profiles`。
+- 配置存放在 `config/profiles/`。
 - Profile 文件名去除扩展名后作为配置名称。
 - 支持明文保存 Runtime API Key。
 - 配置字段与 OpenAI Tunnel 官方格式保持一致：
@@ -236,7 +237,8 @@
 - 未配置操作规范时，原有工具及行为保持不变。
 - 可以通过 Scoop dev bucket 安装、升级及卸载 mcplink。
 - Scoop 安装后可以通过 mcplink 命令直接启动程序。
-- Scoop 升级后，原有 Profile 保持不变。
+- 从不同工作目录启动同一可执行文件时使用同一配置目录。
+- Scoop 升级后，原有 Profile 和自动连接设置保持不变。
 
 ## 测试
 
@@ -282,6 +284,7 @@
 - 发布 Windows AMD64 ZIP 软件包，包含 mcplink.exe 和 LICENSE。
 - 通过 dsoyet/dev 仓库中的 bucket/mcplink.json 提供 Scoop 分发。
 - Scoop Manifest 引用对应版本的 Release 文件及 SHA256 校验值。
+- Scoop Manifest 使用 `"persist": "config"`，由 Scoop 管理整个配置目录的持久化。
 - 支持 Scoop 安装、升级、卸载及开始菜单快捷方式。
 - Scoop Manifest 同时提供命令行入口和开始菜单快捷方式，支持通过 mcplink 命令直接启动程序。
 - 安装及升级不修改用户现有 Profile。

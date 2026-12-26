@@ -348,8 +348,8 @@ func main() {
 	}
 	defer releaseInstance(instance)
 
-	root, err := os.UserCacheDir()
-	m := &manager{dir: filepath.Join(root, "mcplink", "profiles")}
+	exe, err := os.Executable()
+	m := &manager{dir: filepath.Join(filepath.Dir(exe), "config", "profiles")}
 	if err != nil || os.MkdirAll(m.dir, 0700) != nil {
 		alert(nil, "Cannot create profiles folder.")
 		return

@@ -1,4 +1,5 @@
 /mcplink.exe
+/config/
 /dist/
 /.task/
 /cmd/mcplink/*.syso
